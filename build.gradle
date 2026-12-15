@@ -7,7 +7,7 @@ plugins {
     id 'maven-publish'
 }
 
-def mcVersion = providers.gradleProperty('mcVersion').orElse('26.3').get()
+def mcVersion = providers.gradleProperty('mcVersion').orElse('26.4').get()
 def versionFile = file("versions/${mcVersion}.properties")
 
 if (!versionFile.exists()) {
