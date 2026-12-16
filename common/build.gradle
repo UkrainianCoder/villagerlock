@@ -2,6 +2,22 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
+def compatDir = file("src/compat-${compat_version}")
+if (!compatDir.exists()) {
+	throw new GradleException("Missing common compat directory for compat_version=${compat_version}: ${compatDir}")
+}
+
+sourceSets {
+	main {
+		java {
+			srcDir "src/compat-${compat_version}/java"
+		}
+		resources {
+			srcDir "src/compat-${compat_version}/resources"
+		}
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${minecraft_version}"
 
