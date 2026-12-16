@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.villagerlock.ModBlocks;
 import com.villagerlock.blocks.entities.VillagerPostBlockEntity;
 import com.villagerlock.blocks.helpers.VillagerPostBlockHelper;
+import com.villagerlock.compat.Compat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -57,10 +58,11 @@ public class VillagerPostBlock extends BaseEntityBlock implements EntityBlock, S
 
 	public VillagerPostBlock(BlockBehaviour.Properties settings) {
 		super(settings);
-		this.registerDefaultState(this.stateDefinition.any()
-													  .setValue(BlockStateProperties.WATERLOGGED, false)
-													  .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
-													  .setValue(BlockStateProperties.POWERED, false));
+		this.registerDefaultState(this.stateDefinition
+				.any()
+				.setValue(BlockStateProperties.WATERLOGGED, false)
+				.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
+				.setValue(BlockStateProperties.POWERED, false));
 	}
 
 	@Override
@@ -173,7 +175,7 @@ public class VillagerPostBlock extends BaseEntityBlock implements EntityBlock, S
 	@Override
 	public @NonNull FluidState getFluidState(BlockState state) {
 		if (state.getValue(BlockStateProperties.WATERLOGGED)) {
-			return Fluids.WATER.getSource(false);
+			return Compat.MC.getWaterSourceFluidState();
 		}
 
 		return super.getFluidState(state);
@@ -190,10 +192,20 @@ public class VillagerPostBlock extends BaseEntityBlock implements EntityBlock, S
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-		return this.defaultBlockState().setValue(
-				BlockStateProperties.HORIZONTAL_FACING,
-				ctx.getHorizontalDirection().getOpposite()
-		).setValue(BlockStateProperties.POWERED, ctx.getLevel().hasNeighborSignal(ctx.getClickedPos()));
+		return this
+				.defaultBlockState()
+				.setValue(
+						BlockStateProperties.HORIZONTAL_FACING,
+						ctx
+								.getHorizontalDirection()
+								.getOpposite()
+				)
+				.setValue(
+						BlockStateProperties.POWERED,
+						ctx
+								.getLevel()
+								.hasNeighborSignal(ctx.getClickedPos())
+				);
 	}
 
 	@Override

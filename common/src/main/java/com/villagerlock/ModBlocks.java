@@ -2,13 +2,13 @@ package com.villagerlock;
 
 import com.villagerlock.blocks.VillagerPostBlock;
 import com.villagerlock.blocks.entities.VillagerPostBlockEntity;
+import com.villagerlock.compat.Compat;
 import com.villagerlock.platform.Services;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -59,12 +59,13 @@ public class ModBlocks {
 	}
 
 	private static BlockBehaviour.Properties createVillagerPostSettings() {
-		return BlockBehaviour.Properties.of()
-										.mapColor(MapColor.WOOD)
-										.instrument(NoteBlockInstrument.BASS)
-										.strength(2.0F, 3.0F)
-										.sound(SoundType.WOOD)
-										.ignitedByLava();
+		BlockBehaviour.Properties properties = BlockBehaviour.Properties
+				.of()
+				.mapColor(MapColor.WOOD)
+				.instrument(NoteBlockInstrument.BASS)
+				.strength(2.0F, 3.0F)
+				.ignitedByLava();
+		return Compat.MC.withWoodSound(properties);
 	}
 
 	public static void initialize() {
