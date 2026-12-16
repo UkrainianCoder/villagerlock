@@ -2,8 +2,6 @@ package com.villagerlock.blocks.entities;
 
 import com.villagerlock.helpers.EntityFreezeHelper;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -20,10 +18,10 @@ import java.util.UUID;
 import static com.villagerlock.ModBlocks.VILLAGER_POST_ENTITY;
 import static com.villagerlock.VillagerLock.LOGGER;
 
-public class VillagerPostBlockEntity extends BlockEntity {
+public abstract class AbstractVillagerPostBlockEntity extends BlockEntity {
 	private UUID _entityUuid = null;
 
-	public VillagerPostBlockEntity(BlockPos pos, BlockState state) {
+	protected AbstractVillagerPostBlockEntity(BlockPos pos, BlockState state) {
 		super(VILLAGER_POST_ENTITY.get(), pos, state);
 	}
 
@@ -91,11 +89,6 @@ public class VillagerPostBlockEntity extends BlockEntity {
 	@Override
 	public Packet<ClientGamePacketListener> getUpdatePacket() {
 		return ClientboundBlockEntityDataPacket.create(this);
-	}
-
-	@Override
-	public @NonNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider registries) {
-		return saveCustomOnly(registries);
 	}
 
 	@Override
