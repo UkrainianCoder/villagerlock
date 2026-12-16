@@ -84,7 +84,7 @@ public class VillagerPostBlock extends BaseEntityBlock implements EntityBlock, S
 
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, @NonNull BlockState state, @NonNull BlockEntityType<T> type) {
-		if (!world.isClientSide() && type == ModBlocks.VILLAGER_POST_ENTITY) {
+		if (!world.isClientSide() && type == ModBlocks.VILLAGER_POST_ENTITY.get()) {
 			return (tickerWorld, tickerPos, _, customEntity) -> {
 				if (customEntity instanceof VillagerPostBlockEntity blockEntity) {
 					if (blockEntity.isOccupied()) {
@@ -195,10 +195,7 @@ public class VillagerPostBlock extends BaseEntityBlock implements EntityBlock, S
 		return this.defaultBlockState().setValue(
 				BlockStateProperties.HORIZONTAL_FACING,
 				ctx.getHorizontalDirection().getOpposite()
-		).setValue(
-				BlockStateProperties.POWERED,
-				ctx.getLevel().hasNeighborSignal(ctx.getClickedPos())
-		);
+		).setValue(BlockStateProperties.POWERED, ctx.getLevel().hasNeighborSignal(ctx.getClickedPos()));
 	}
 
 	@Override
