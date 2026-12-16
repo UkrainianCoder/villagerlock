@@ -59,12 +59,8 @@ public class ModBlocks {
 	}
 
 	private static BlockBehaviour.Properties createVillagerPostSettings() {
-		BlockBehaviour.Properties properties = BlockBehaviour.Properties
-				.of()
-				.mapColor(MapColor.WOOD)
-				.instrument(NoteBlockInstrument.BASS)
-				.strength(2.0F, 3.0F)
-				.ignitedByLava();
+		BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(
+				NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava();
 		return Compat.MC.withWoodSound(properties);
 	}
 

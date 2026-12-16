@@ -192,20 +192,13 @@ public class VillagerPostBlock extends BaseEntityBlock implements EntityBlock, S
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-		return this
-				.defaultBlockState()
-				.setValue(
-						BlockStateProperties.HORIZONTAL_FACING,
-						ctx
-								.getHorizontalDirection()
-								.getOpposite()
-				)
-				.setValue(
-						BlockStateProperties.POWERED,
-						ctx
-								.getLevel()
-								.hasNeighborSignal(ctx.getClickedPos())
-				);
+		return this.defaultBlockState().setValue(
+				BlockStateProperties.HORIZONTAL_FACING,
+				ctx.getHorizontalDirection().getOpposite()
+		).setValue(
+				BlockStateProperties.POWERED,
+				ctx.getLevel().hasNeighborSignal(ctx.getClickedPos())
+		);
 	}
 
 	@Override
